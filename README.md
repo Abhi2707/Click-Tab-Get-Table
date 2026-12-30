@@ -1,70 +1,52 @@
+# SpaceX Data Tables
 
-## Available Features
+React app that shows SpaceX capsules, ships and rockets in tabbed tables with sorting and filtering.
 
-#### 1- Three tabs to show different tables. 
-#### 2- Fetching  Data  from api  to show in table .  Api Reference -  https://docs.spacexdata.com/#5fcdb875-914f-4aef-a932-254397cf147a 
+**Demo:** https://clicktabgettable.web.app/
 
-###### Used Apis 
-###### A- Capsules List https://api.spacexdata.com/v3/capsules?id=true
-###### B- Ship List https://api.spacexdata.com/v3/ships?id=true
-###### C- Rockets List https://api.spacexdata.com/v3/rockets?id=true
+## Features
 
+- Three tabs: Capsules, Ships and Rockets
+- Sort and filter by column
+- Pagination, with 5 records shown at first
 
-#### 3- Data into table can be shorted according to columns 
-#### 4- Data Can be filtered according to column and related values. 
-#### 5- Intialy it's showing 5 records , there is pagination to show more records. 
+## Tech stack
 
-## Demo
-https://clicktabgettable.web.app/
+React (Create React App), Material UI, MUI Data Grid, Axios
 
-## How To Run Project 
+## Getting started
 
-Run Cammand -- 
-### `yarn install` 
-or 
-### `npm install`
+You need [Node.js](https://nodejs.org/) with npm or Yarn.
 
-#### Then Runs the app in the development mode.
+```bash
+git clone <repository-url>
+cd <repository-folder>
+npm install
+npm start
+```
 
-### `yarn start`
-or 
-### `npm start`
+The app opens at http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+| Command | What it does |
+|---|---|
+| `npm start` | Runs the app in development mode |
+| `npm test` | Runs the test runner |
+| `npm run build` | Creates a production build in `build/` |
 
+## Data source
 
+Data comes from the public SpaceX API, version 3:
 
+- `https://api.spacexdata.com/v3/capsules?id=true`
+- `https://api.spacexdata.com/v3/ships?id=true`
+- `https://api.spacexdata.com/v3/rockets?id=true`
 
+The tables stay empty if the API is unavailable.
 
-## Available Scripts
+## Project structure
 
-In the project directory, you can run:
-
-### `yarn start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `yarn test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `yarn build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-
-
-
-
-
+```text
+src/Components/
+├── ThreeTab.js      # Tab navigation
+└── DataTable.js     # Loads and shows the data for each tab
+```
